@@ -45,10 +45,11 @@ To use this server with an MCP client (like Claude Desktop), add the following c
   "mcpServers": {
     "project-manager": {
       "command": "node",
-      "args": ["/home/spike/mcpserver-o-mine/mcp-server/build/index.js"]
+      "args": ["/home/spike/mcpserver-o-mine/mcp-server/dist/mcp/server.js"]
     }
   }
 }
+
 ```
 
 *Note: Ensure you have built the project first using `cd mcp-server` trhen `npm run build`.*
