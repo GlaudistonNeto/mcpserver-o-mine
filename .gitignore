@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+outputs/
+
+# Additional files to ignore
+erros.md
+prompt.md
+script.md

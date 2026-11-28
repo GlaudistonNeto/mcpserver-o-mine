@@ -3,7 +3,7 @@
     "context7": {
       "type": "http",
       "url": "https://mcp.context7.com/mcp",
-      "headers": { "Authorization": "ctx7sk-6f80e547-fc5e-4744-b387-371c957561b5" },
+      "headers": { "Authorization": "CTX7_API_KEY" },
       "tools": ["*"]
     },
     "playwright": {
