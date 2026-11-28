@@ -22,63 +22,51 @@ class McpServerInstance {
         this.setupTools();
     }
     setupTools() {
-        const tools = [
-            {
-                name: search_code_js_1.searchCodeTool.name,
-                description: search_code_js_1.searchCodeTool.description,
-                inputSchema: search_code_js_1.searchCodeTool.inputSchema,
-                handler: (args) => search_code_js_1.searchCodeTool.handler(args),
-            },
-            {
-                name: read_project_file_js_1.readProjectFileTool.name,
-                description: read_project_file_js_1.readProjectFileTool.description,
-                inputSchema: read_project_file_js_1.readProjectFileTool.inputSchema,
-                handler: (args) => read_project_file_js_1.readProjectFileTool.handler(args),
-            },
-            {
-                name: get_project_plan_js_1.getProjectPlanTool.name,
-                description: get_project_plan_js_1.getProjectPlanTool.description,
-                inputSchema: get_project_plan_js_1.getProjectPlanTool.inputSchema,
-                handler: (args) => get_project_plan_js_1.getProjectPlanTool.handler(),
-            },
-            {
-                name: get_project_status_js_1.getProjectStatusTool.name,
-                description: get_project_status_js_1.getProjectStatusTool.description,
-                inputSchema: get_project_status_js_1.getProjectStatusTool.inputSchema,
-                handler: (args) => get_project_status_js_1.getProjectStatusTool.handler(),
-            },
-            {
-                name: run_cargo_check_js_1.runCargoCheckTool.name,
-                description: run_cargo_check_js_1.runCargoCheckTool.description,
-                inputSchema: run_cargo_check_js_1.runCargoCheckTool.inputSchema,
-                handler: (args) => run_cargo_check_js_1.runCargoCheckTool.handler(),
-            },
-            {
-                name: run_cargo_test_js_1.runCargoTestTool.name,
-                description: run_cargo_test_js_1.runCargoTestTool.description,
-                inputSchema: run_cargo_test_js_1.runCargoTestTool.inputSchema,
-                handler: (args) => run_cargo_test_js_1.runCargoTestTool.handler(),
-            },
-            {
-                name: run_rag_fixtures_js_1.runRagFixturesTool.name,
-                description: run_rag_fixtures_js_1.runRagFixturesTool.description,
-                inputSchema: run_rag_fixtures_js_1.runRagFixturesTool.inputSchema,
-                handler: (args) => run_rag_fixtures_js_1.runRagFixturesTool.handler(args),
-            },
-            {
-                name: check_privacy_js_1.checkPrivacyTool.name,
-                description: check_privacy_js_1.checkPrivacyTool.description,
-                inputSchema: check_privacy_js_1.checkPrivacyTool.inputSchema,
-                handler: (args) => check_privacy_js_1.checkPrivacyTool.handler(args),
-            },
-            {
-                name: check_ollama_js_1.checkOllamaTool.name,
-                description: check_ollama_js_1.checkOllamaTool.description,
-                inputSchema: check_ollama_js_1.checkOllamaTool.inputSchema,
-                handler: (args) => check_ollama_js_1.checkOllamaTool.handler(),
-            },
-        ];
-        this.server.tools = tools;
+        this.server.registerTool(search_code_js_1.searchCodeTool.name, {
+            title: search_code_js_1.searchCodeTool.name,
+            description: search_code_js_1.searchCodeTool.description,
+            inputSchema: search_code_js_1.searchCodeTool.inputSchema,
+        }, async (args) => (await search_code_js_1.searchCodeTool.handler(args)));
+        this.server.registerTool(read_project_file_js_1.readProjectFileTool.name, {
+            title: read_project_file_js_1.readProjectFileTool.name,
+            description: read_project_file_js_1.readProjectFileTool.description,
+            inputSchema: read_project_file_js_1.readProjectFileTool.inputSchema,
+        }, async (args) => (await read_project_file_js_1.readProjectFileTool.handler(args)));
+        this.server.registerTool(get_project_plan_js_1.getProjectPlanTool.name, {
+            title: get_project_plan_js_1.getProjectPlanTool.name,
+            description: get_project_plan_js_1.getProjectPlanTool.description,
+            inputSchema: get_project_plan_js_1.getProjectPlanTool.inputSchema,
+        }, async () => (await get_project_plan_js_1.getProjectPlanTool.handler()));
+        this.server.registerTool(get_project_status_js_1.getProjectStatusTool.name, {
+            title: get_project_status_js_1.getProjectStatusTool.name,
+            description: get_project_status_js_1.getProjectStatusTool.description,
+            inputSchema: get_project_status_js_1.getProjectStatusTool.inputSchema,
+        }, async () => (await get_project_status_js_1.getProjectStatusTool.handler()));
+        this.server.registerTool(run_cargo_check_js_1.runCargoCheckTool.name, {
+            title: run_cargo_check_js_1.runCargoCheckTool.name,
+            description: run_cargo_check_js_1.runCargoCheckTool.description,
+            inputSchema: run_cargo_check_js_1.runCargoCheckTool.inputSchema,
+        }, async () => (await run_cargo_check_js_1.runCargoCheckTool.handler()));
+        this.server.registerTool(run_cargo_test_js_1.runCargoTestTool.name, {
+            title: run_cargo_test_js_1.runCargoTestTool.name,
+            description: run_cargo_test_js_1.runCargoTestTool.description,
+            inputSchema: run_cargo_test_js_1.runCargoTestTool.inputSchema,
+        }, async () => (await run_cargo_test_js_1.runCargoTestTool.handler()));
+        this.server.registerTool(run_rag_fixtures_js_1.runRagFixturesTool.name, {
+            title: run_rag_fixtures_js_1.runRagFixturesTool.name,
+            description: run_rag_fixtures_js_1.runRagFixturesTool.description,
+            inputSchema: run_rag_fixtures_js_1.runRagFixturesTool.inputSchema,
+        }, async (args) => (await run_rag_fixtures_js_1.runRagFixturesTool.handler(args)));
+        this.server.registerTool(check_privacy_js_1.checkPrivacyTool.name, {
+            title: check_privacy_js_1.checkPrivacyTool.name,
+            description: check_privacy_js_1.checkPrivacyTool.description,
+            inputSchema: check_privacy_js_1.checkPrivacyTool.inputSchema,
+        }, async (args) => (await check_privacy_js_1.checkPrivacyTool.handler(args)));
+        this.server.registerTool(check_ollama_js_1.checkOllamaTool.name, {
+            title: check_ollama_js_1.checkOllamaTool.name,
+            description: check_ollama_js_1.checkOllamaTool.description,
+            inputSchema: check_ollama_js_1.checkOllamaTool.inputSchema,
+        }, async () => (await check_ollama_js_1.checkOllamaTool.handler()));
     }
     async run() {
         const transport = new stdio_1.StdioServerTransport();

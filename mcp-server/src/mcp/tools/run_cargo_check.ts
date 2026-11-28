@@ -1,5 +1,6 @@
 import { exec } from "child_process";
 import { promisify } from "util";
+import { z } from "zod";
 import { CONFIG } from "../../config.js";
 import { isCommandAllowed } from "../../infrastructure/command_allowlist.js";
 

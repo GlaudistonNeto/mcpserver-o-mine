@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.readProjectFileTool = void 0;
 const fs = __importStar(require("fs/promises"));
+const zod_1 = require("zod");
 const path_validator_js_1 = require("../../infrastructure/path_validator.js");
 /**
  * Tool to read a project file.
@@ -43,27 +44,28 @@ const path_validator_js_1 = require("../../infrastructure/path_validator.js");
 exports.readProjectFileTool = {
     name: "read_project_file",
     description: "Read the content of a project file.",
-    inputSchema: {
-        type: "object",
-        properties: {
-            filePath: {
-                type: "string",
-                description: "The relative path to the file within the repository.",
-            },
-        },
-        required: ["filePath"],
-    },
+    inputSchema: zod_1.z.object({
+        filePath: zod_1.z.string().describe("The relative path to the file within the repository."),
+    }),
     handler: async (args) => {
         try {
             const absolutePath = path_validator_js_1.PathValidator.validate(args.filePath);
             const content = await fs.readFile(absolutePath, "utf-8");
             return {
-                content: content,
+                content: [{
+                        type: "text",
+                        text: content,
+                    }],
+                resultType: "success",
             };
         }
         catch (error) {
             return {
-                error: `Could not read file: ${error.message}`,
+                content: [{
+                        type: "text",
+                        text: `Error: ${error.message}`,
+                    }],
+                resultType: "error",
             };
         }
     },

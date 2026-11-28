@@ -36,6 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getProjectPlanTool = void 0;
 const fs = __importStar(require("fs/promises"));
 const path = __importStar(require("path"));
+const zod_1 = require("zod");
 const config_js_1 = require("../../config.js");
 const roadmap_analyzer_js_1 = require("../../application/roadmap_analyzer.js");
 /**
@@ -43,11 +44,8 @@ const roadmap_analyzer_js_1 = require("../../application/roadmap_analyzer.js");
  */
 exports.getProjectPlanTool = {
     name: "get_project_plan",
-    description: "Reads the project plan from prompt.md.",
-    inputSchema: {
-        type: "object",
-        properties: {},
-    },
+    description: "Reads the project plan and reports the current roadmap status.",
+    inputSchema: zod_1.z.object({}),
     handler: async () => {
         try {
             // Use the project root from CONFIG to locate prompt.md
@@ -56,13 +54,20 @@ exports.getProjectPlanTool = {
             // Now also fetch the status from the RoadmapAnalyzer
             const { stages } = await roadmap_analyzer_js_1.RoadmapAnalyzer.analyzeStatus();
             return {
-                content: content,
-                status_analysis: stages,
+                content: [{
+                        type: "text",
+                        text: `Project Plan:\n${content}`,
+                    }],
+                resultType: "success",
             };
         }
         catch (error) {
             return {
-                error: `Could not read prompt.md: ${error.message}`,
+                content: [{
+                        type: "text",
+                        text: `Error: ${error.message}`,
+                    }],
+                resultType: "error",
             };
         }
     },
