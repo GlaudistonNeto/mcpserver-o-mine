@@ -1,10 +1,10 @@
 {
   "name": "@glaudistonneto/mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "MCP server to assist in developing the Rust AI-Assistant.",
   "main": "dist/mcp/server.js",
   "bin": {
-    "mcp-server": "dist/mcp/server.js"
+    "mcp-server": "bin/mcp-server.cjs"
   },
   "files": [
     "dist",
@@ -13,7 +13,7 @@
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build",
-    "start": "node dist/mcp/server.js",
+    "start": "node bin/mcp-server.cjs",
     "test": "node test/index.js"
   },
   "repository": {
