@@ -1,12 +1,27 @@
 {
-  "name": "mcp-server",
-  "version": "1.0.0",
+  "name": "@glaudistonneto/mcp-server",
+  "version": "1.0.3",
   "description": "MCP server to assist in developing the Rust AI-Assistant.",
   "main": "dist/mcp/server.js",
+  "bin": {
+    "mcp-server": "bin/mcp-server.cjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc",
-    "start": "node dist/mcp/server.js",
+    "prepublishOnly": "npm run build",
+    "start": "node bin/mcp-server.cjs",
     "test": "node test/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GlaudistonNeto/mcpserver-o-mine"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -14,7 +29,10 @@
     "node-fetch": "^3.3.2"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.0.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
     "typescript": "^5.0.0"
   }
 }

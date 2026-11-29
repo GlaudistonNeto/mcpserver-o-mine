@@ -1,3 +1,4 @@
+import { z } from "zod";
 /**
  * Tool to check the current project status.
  * It compares the roadmap stages in prompt.md with the actual code.
@@ -5,22 +6,12 @@
 export declare const getProjectStatusTool: {
     name: string;
     description: string;
-    inputSchema: {
-        type: string;
-        properties: {};
-    };
+    inputSchema: z.ZodObject<{}, z.core.$strip>;
     handler: () => Promise<{
         content: {
-            summary: string;
-            stages: {
-                stage: string;
-                status: string;
-                requirements: string[];
-            }[];
+            type: string;
+            text: string;
         }[];
-        error?: undefined;
-    } | {
-        error: string;
-        content?: undefined;
+        resultType: string;
     }>;
 };

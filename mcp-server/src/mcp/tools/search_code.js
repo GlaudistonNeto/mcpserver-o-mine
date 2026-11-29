@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.searchCodeTool = void 0;
 const child_process_1 = require("child_process");
 const util_1 = require("util");
+const zod_1 = require("zod");
 const command_allowlist_js_1 = require("../../infrastructure/command_allowlist.js");
 const config_js_1 = require("../../config.js");
 const path_1 = __importDefault(require("path"));
@@ -17,21 +18,10 @@ const execFilePromise = (0, util_1.promisify)(child_process_1.execFile);
 exports.searchCodeTool = {
     name: "search_code",
     description: "Search for code in the Rust project repository. Returns relevant files and code snippets.",
-    inputSchema: {
-        type: "object",
-        properties: {
-            query: {
-                type: "string",
-                description: "The search query (e.g., a function name, a keyword).",
-            },
-            path: {
-                type: "string",
-                description: "The directory to search within (relative to the Rust project root).",
-                default: ".",
-            },
-        },
-        required: ["query"],
-    },
+    inputSchema: zod_1.z.object({
+        query: zod_1.z.string().describe("The search query (e.g., a function name, a keyword)."),
+        path: zod_1.z.string().optional().default("."),
+    }),
     handler: async (args) => {
         const query = args.query;
         const searchPath = args.path || ".";
@@ -65,18 +55,23 @@ exports.searchCodeTool = {
                     const parts = line.split(":");
                     if (parts.length >= 2) {
                         return {
-                            file: path_1.default.relative(config_js_1.CONFIG.PROJECT_ROOT, parts[0]),
-                            content: parts.slice(1).join(":").trim(),
+                            type: "text",
+                            text: `File: ${path_1.default.relative(config_js_1.CONFIG.PROJECT_ROOT, parts[0])}\nContent: ${parts.slice(1).join(":").trim()}`,
                         };
                     }
-                    return { file: "unknown", content: line };
+                    return {
+                        type: "text",
+                        text: line,
+                    };
                 }),
+                resultType: "success",
             };
         }
         catch (error) {
             // grep returns exit code 1 if no matches are found
             return {
                 content: [],
+                resultType: "success",
             };
         }
     },

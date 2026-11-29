@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.runRagFixturesTool = void 0;
 const path = __importStar(require("path"));
+const zod_1 = require("zod");
 /**
  * Tool to evaluate retrieval and citations with synthetic documents.
  * This avoids accessing personal folders.
@@ -42,28 +43,29 @@ const path = __importStar(require("path"));
 exports.runRagFixturesTool = {
     name: "run_rag_fixtures",
     description: "Evaluates retrieval and citations with synthetic documents.",
-    inputSchema: {
-        type: "object",
-        properties: {
-            query: {
-                type: "string",
-                description: "The query to evaluate against the synthetic documents.",
-            },
-        },
-        required: ["query"],
-    },
+    inputSchema: zod_1.z.object({
+        query: zod_1.z.string().describe("The query to evaluate against the synthetic documents."),
+    }),
     handler: async (args) => {
-        const fixturesPath = path.resolve(process.cwd(), "..", "tests/fixtures");
         try {
+            const fixturesPath = path.resolve(process.cwd(), "..", "tests/fixtures");
             // In a real implementation, this would use the Rust application's 
             // RAG logic to query synthetic documents and return results.
             return {
-                content: `Evaluation result for query: "${args.query}" using synthetic documents.`,
+                content: [{
+                        type: "text",
+                        text: `Evaluation result for query: "${args.query}" using synthetic documents.`,
+                    }],
+                resultType: "success",
             };
         }
         catch (error) {
             return {
-                error: `Failed to run RAG fixtures: ${error.message}`,
+                content: [{
+                        type: "text",
+                        text: `Failed to run RAG fixtures: ${error.message}`,
+                    }],
+                resultType: "error"
             };
         }
     },
