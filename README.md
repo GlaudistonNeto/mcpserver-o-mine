@@ -38,18 +38,40 @@ npm install -g @glaudistonneto/mcp-server@latest
 
 ## Setup & Connection
 
-To use this server with an MCP client (like Claude Desktop), add the following configuration:
+### Visual Studio Code (including WSL)
+
+Add this to `.vscode/mcp.json` in the workspace opened by VS Code:
+
+```json
+{
+  "servers": {
+    "project-manager": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@glaudistonneto/mcp-server@latest"]
+    }
+  }
+}
+```
+
+In VS Code, use the MCP server controls for the active chat harness. If the active Copilot CLI chat has not received a message yet, send a message in that chat first so VS Code creates its session runtime; then start the MCP server. Otherwise VS Code may report: "Cannot start an MCP server before the session runtime has been created. Send a message first."
+
+### Claude Desktop
+
+Claude Desktop uses a different configuration format. Add this to its configuration file:
 
 ```json
 {
   "mcpServers": {
     "project-manager": {
-      "command": "node",
-      "args": ["/home/spike/mcpserver-o-mine/mcp-server/dist/mcp/server.js"]
+      "command": "npx",
+      "args": ["-y", "@glaudistonneto/mcp-server@latest"]
     }
   }
 }
-
 ```
 
-*Note: Ensure you have built the project first using `cd mcp-server` trhen `npm run build`.*
+Do not copy the Claude Desktop `mcpServers` example into VS Code's `.vscode/mcp.json`. VS Code uses the top-level `servers` object and requires `type: "stdio"`.
+
+Do not launch `dist/mcp/server.js` directly. It exports the server class but does not start it. The npm package's `mcp-server` executable starts the server; `npx` invokes that executable.
+
