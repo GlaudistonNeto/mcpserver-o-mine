@@ -1,6 +1,6 @@
 {
   "name": "@glaudistonneto/mcp-server",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "MCP server to assist in developing the Rust AI-Assistant.",
   "main": "dist/mcp/server.js",
   "bin": {
