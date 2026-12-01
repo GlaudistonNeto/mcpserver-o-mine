@@ -50,7 +50,7 @@ The server uses the process working directory as its project root by default. If
 
 ## Version selection
 
-`@latest` runs the version currently tagged as latest on npm. To keep a configuration on a specific release, replace `latest` with a published version, for example `@1.0.5`.
+`@latest` runs the version currently tagged as latest on npm. To keep a configuration on a specific release, replace `latest` with a published version, for example `@1.0.6`.
 
 ## Tools
 
